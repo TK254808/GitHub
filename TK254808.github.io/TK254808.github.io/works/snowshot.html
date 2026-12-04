@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#12111A">
+  <title>SnowShot | TK Portfolio</title>
+  <style>
+:root {
+  --bg: #12111A;
+  --panel: #1C1927;
+  --panel-soft: #171521;
+  --text: #F2EEFF;
+  --muted: #A9A2B8;
+  --accent: #A78BFA;
+  --line: #373044;
+  --max-width: 1080px;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Noto Sans JP", "Yu Gothic", Meiryo, sans-serif;
+  line-height: 1.85;
+  letter-spacing: .025em;
+}
+a { color: inherit; }
+.site-header, main, footer { width: min(var(--max-width), calc(100% - 48px)); margin-inline: auto; }
+.site-header {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 25px 0; border-bottom: 1px solid var(--line);
+}
+.brand { color: var(--text); text-decoration: none; font-weight: 800; letter-spacing: .16em; }
+.header-label { color: var(--muted); font-size: .75rem; letter-spacing: .16em; }
+.back-link {
+  display: inline-flex; align-items: center; gap: 10px;
+  color: var(--muted); text-decoration: none; font-size: .88rem;
+  border-bottom: 1px solid var(--line); padding: 8px 0;
+  transition: color .2s, border-color .2s;
+}
+.back-link:hover { color: var(--accent); border-color: var(--accent); }
+.hero { padding: clamp(54px, 9vw, 112px) 0 58px; }
+.eyebrow { color: var(--accent); font-size: .75rem; letter-spacing: .22em; font-weight: 700; }
+h1 {
+  margin: 14px 0 18px; font-size: clamp(2.5rem, 7vw, 5.3rem);
+  line-height: 1.12; letter-spacing: -.045em; font-weight: 800;
+}
+.hero-lead { max-width: 760px; color: var(--muted); font-size: clamp(1rem, 2vw, 1.15rem); }
+.hero-meta {
+  display: flex; flex-wrap: wrap; gap: 10px 28px; margin-top: 34px;
+  padding-top: 20px; border-top: 1px solid var(--line);
+}
+.meta-item { color: var(--muted); font-size: .82rem; }
+.meta-item strong { display: block; color: var(--text); font-size: .95rem; font-weight: 600; }
+main { padding-bottom: 90px; }
+.content-section {
+  display: grid; grid-template-columns: minmax(170px,  .28fr) minmax(0, 1fr);
+  gap: clamp(24px, 5vw, 70px); padding: 44px 0;
+  border-top: 1px solid var(--line);
+}
+.section-heading { position: relative; }
+.section-number { color: var(--accent); font-size: .72rem; letter-spacing: .18em; }
+h2 { margin: 8px 0 0; font-size: clamp(1.25rem, 2.4vw, 1.7rem); line-height: 1.4; }
+.section-content > :first-child { margin-top: 0; }
+.section-content p { margin: 0 0 16px; color: #D2CCDF; }
+.section-content p:last-child { margin-bottom: 0; }
+h3 { margin: 30px 0 10px; color: var(--text); font-size: 1.05rem; }
+h3:first-child { margin-top: 0; }
+ul { margin: 10px 0 22px; padding-left: 1.25em; color: #D2CCDF; }
+li { padding-left: 5px; margin: 7px 0; }
+li::marker { color: var(--accent); }
+.feature-list { list-style: none; padding: 0; }
+.feature-list li { border-bottom: 1px solid var(--line); padding: 12px 0 12px 20px; margin: 0; position: relative; }
+.feature-list li::before { content: "—"; color: var(--accent); position: absolute; left: 0; }
+.feature-list strong { color: var(--text); }
+.media-placeholder {
+  aspect-ratio: 16 / 9; display: grid; place-items: center;
+  border: 1px dashed #514765; background: var(--panel-soft); color: var(--muted);
+  letter-spacing: .12em; font-size: .85rem;
+}
+.game-images { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.game-images img {
+  display: block; width: 100%; height: auto; object-fit: contain;
+  background: var(--panel-soft); border: 1px solid var(--line);
+}
+.game-images img:first-child:nth-last-child(3) { grid-column: span 2; max-width: 78%; justify-self: center; }
+.note { color: var(--muted) !important; font-size: .82rem; }
+.info-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 28px; }
+.info-row { padding: 12px 0; border-bottom: 1px solid var(--line); }
+.info-row span { display: block; color: var(--muted); font-size: .75rem; }
+.info-row strong { font-weight: 600; }
+.feature-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 24px; }
+.feature-card { padding: 18px 0; border-top: 1px solid var(--line); }
+.feature-card h3 { margin: 0 0 6px; color: var(--accent); }
+.feature-card p { margin: 0; font-size: .92rem; }
+.flow { display: flex; flex-direction: column; align-items: stretch; gap: 6px; max-width: 540px; margin: 22px auto; }
+.flow-item { text-align: center; padding: 12px 16px; border: 1px solid var(--line); background: var(--panel); }
+.flow-arrow { text-align: center; color: var(--accent); line-height: 1.3; }
+.action-link {
+  display: inline-flex; align-items: center; gap: 12px; margin-top: 8px;
+  padding: 13px 20px; border: 1px solid var(--accent); color: var(--text);
+  text-decoration: none; transition: background .2s, color .2s;
+}
+.action-link:hover { background: var(--accent); color: var(--bg); }
+footer { border-top: 1px solid var(--line); padding: 24px 0 36px; color: var(--muted); font-size: .75rem; letter-spacing: .1em; }
+@media (max-width: 700px) {
+  .site-header, main, footer { width: min(100% - 32px, var(--max-width)); }
+  .header-label { font-size: .65rem; }
+  .content-section { grid-template-columns: 1fr; gap: 18px; padding: 32px 0; }
+  .section-heading { display: flex; align-items: baseline; gap: 14px; }
+  h2 { margin: 0; }
+  .game-images, .feature-grid, .info-grid { grid-template-columns: 1fr; }
+  .game-images img:first-child:nth-last-child(3) { grid-column: auto; max-width: 100%; }
+  .hero { padding: 54px 0 42px; }
+}
+</style>
+  <link rel="stylesheet" href="../portfolio-theme.css">
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="../index.html">TK<span style="color:var(--accent)">.</span></a>
+  <span class="header-label">GAME DEVELOPER PORTFOLIO</span>
+</header>
+<main>
+  <div class="hero">
+    <div class="eyebrow">UNREAL ENGINE / BLUEPRINT · 3D ACTION</div>
+    <h1>SnowShot</h1>
+    <p class="hero-lead">チャージで大きさと威力が変わる雪玉を投げ、次々と現れる敵とラスボスに挑む3Dアクションゲーム。</p>
+    <div class="hero-meta"><div class="meta-item"><span>ジャンル</span><strong>3Dアクション</strong></div><div class="meta-item"><span>制作人数</span><strong>1人</strong></div><div class="meta-item"><span>制作期間</span><strong>約1か月</strong></div><div class="meta-item"><span>使用技術</span><strong>Unreal Engine / Blueprint</strong></div></div>
+    <a class="back-link" href="../index.html">← トップページに戻る</a>
+  </div>
+  
+<section class="content-section">
+  <div class="section-heading">
+    <span class="section-number">01 /</span>
+    <h2>ゲーム内容</h2>
+  </div>
+  <div class="section-content">
+    
+<p>雪玉を生成して敵に投げ、次々と出現する敵を倒していく3Dアクションゲームです。</p>
+<p>マウスの右クリックを長押しすると雪玉をチャージでき、長押し時間に応じて3段階に大きさが変化します。チャージした雪玉を投げて敵にダメージを与え、最後に出現するラスボスの撃破を目指します。</p>
+<p>敵にはそれぞれHPと攻撃力が設定されており、プレイヤーも敵からの攻撃を受けるため、敵との距離を取りながら戦う必要があります。</p>
+  </div>
+</section>
+<section class="content-section">
+  <div class="section-heading">
+    <span class="section-number">02 /</span>
+    <h2>ゲームプレイ動画</h2>
+  </div>
+  <div class="section-content">
+    <div class="media-placeholder">GAMEPLAY VIDEO / COMING SOON</div>
+  </div>
+</section>
+<section class="content-section">
+  <div class="section-heading">
+    <span class="section-number">03 /</span>
+    <h2>スクリーンショット</h2>
+  </div>
+  <div class="section-content">
+    <div class="game-images"><img src="../images/snowshot-images/snowshot1.png" alt="SnowShotのゲーム画面1" loading="lazy"><img src="../images/snowshot-images/snowshot2.png" alt="SnowShotのゲーム画面2" loading="lazy"><img src="../images/snowshot-images/snowshot3.png" alt="SnowShotのゲーム画面3" loading="lazy"></div>
+  </div>
+</section>
+<section class="content-section">
+  <div class="section-heading">
+    <span class="section-number">04 /</span>
+    <h2>主な実装機能</h2>
+  </div>
+  <div class="section-content">
+    
+<h3>プレイヤー操作</h3><ul class="feature-list"><li>WASDキーによるプレイヤーの移動</li><li>マウス右クリックの長押しによる雪玉のチャージ</li><li>チャージ完了後、同じボタン操作で雪玉を投げる</li><li>チャージ中も移動できる操作システム</li></ul>
+<h3>雪玉のチャージ・攻撃システム</h3><ul class="feature-list"><li>長押し時間に応じて3段階に変化するチャージ機能</li><li>チャージ段階に応じて雪玉の大きさが変化</li><li>チャージ段階に応じて敵に与えるダメージが増加</li><li>投げる速度はチャージ段階によって変化しない</li><li>敵に当たると雪玉が消滅する当たり判定</li></ul>
+<h3>敵の生成・追跡システム</h3><ul class="feature-list"><li>正方形のステージ四隅から敵を生成</li><li>敵の出現位置をランダムに決定</li><li>一定の時間間隔で敵を生成</li><li>敵がプレイヤーの位置まで接近する追跡処理</li><li>ラスボスはステージ中央から出現</li></ul>
+<h3>敵・ゲーム進行</h3><ul class="feature-list"><li>雑魚敵・中ボス・ラスボスの3種類を実装</li><li>敵ごとにHPと攻撃力を設定</li><li>敵の接触攻撃によるプレイヤーへのダメージ</li><li>プレイヤーのHPが0になるとゲームオーバー</li><li>ラスボスを倒すとゲームクリア</li></ul>
+  </div>
+</section>
+<section class="content-section">
+  <div class="section-heading">
+    <span class="section-number">05 /</span>
+    <h2>制作で苦労したこと</h2>
+  </div>
+  <div class="section-content">
+    
+<h3>Blueprintのノードの接続と処理の組み立て</h3>
+<p>Unreal Engineを使った初めてのゲーム制作だったため、Blueprintのノードの役割や、どのノードをどのようにつなげれば目的の処理を実現できるのかを理解することに苦労しました。</p>
+<p>当時は処理の流れを十分に理解できないまま組み立てていた部分もあり、思った通りに動作しないことがありました。</p>
+<p>分からない部分はAIに質問し、ノードの役割や接続方法を一つずつ確認しながら、実際に動作させて学んでいきました。</p>
+<h3>雪玉のチャージ機能の実装</h3>
+<p>チャージ段階に応じて雪玉の大きさとダメージを変化させる処理にも苦労しました。大きさは変化しているのにダメージが変わらなかったり、修正によって大きさが変化しなくなったりする問題が発生しました。</p>
+<p>AIに相談しながら処理の仕組みを確認し、修正を重ねて実装しました。</p>
+  </div>
+</section>
+<section class="content-section">
+  <div class="section-heading">
+    <span class="section-number">06 /</span>
+    <h2>制作を通して学んだこと</h2>
+  </div>
+  <div class="section-content">
+    
+<p>Unreal Engineを使った初めてのゲーム制作だったため、Blueprintの基本的な使い方や、処理を組み合わせてゲームの機能を実現する方法を学びました。</p>
+<p>特に、雪玉のチャージ段階に応じて大きさやダメージを変化させる処理を通して、複数の要素を連動させる仕組みについて理解を深めることができました。</p>
+  </div>
+</section>
+<section class="content-section">
+  <div class="section-heading">
+    <span class="section-number">07 /</span>
+    <h2>今後の改善予定</h2>
+  </div>
+  <div class="section-content">
+    
+<p>現状では敵が常にプレイヤーを追いかけてくるため、プレイヤーが逃げながら雪玉を投げ続ける戦闘になりやすく、ゲーム展開が単調になってしまう課題があります。</p>
+<ul class="feature-list"><li>敵ごとに移動や攻撃のパターンを追加する</li><li>敵の行動に変化を持たせ、戦闘の単調さを改善する</li><li>敵の種類ごとの特徴をより明確にする</li><li>プレイヤーが状況に応じて戦い方を変えられるゲームバランスに調整する</li></ul>
+  </div>
+</section>
+<section class="content-section">
+  <div class="section-heading">
+    <span class="section-number">08 /</span>
+    <h2>制作情報</h2>
+  </div>
+  <div class="section-content">
+    
+<div class="info-grid">
+<div class="info-row"><span>ジャンル</span><strong>3Dアクション</strong></div><div class="info-row"><span>使用技術</span><strong>Unreal Engine / Blueprint</strong></div>
+<div class="info-row"><span>制作人数</span><strong>1人</strong></div><div class="info-row"><span>制作期間</span><strong>約1か月</strong></div>
+<div class="info-row"><span>担当</span><strong>制作全般</strong></div><div class="info-row"><span>補足</span><strong>オブジェクトやUIはUnreal Engine標準のものを使用</strong></div>
+</div>
+  </div>
+</section>
+<section class="content-section">
+  <div class="section-heading">
+    <span class="section-number">09 /</span>
+    <h2>ゲームリンク</h2>
+  </div>
+  <div class="section-content">
+    <p>現在準備中です。</p>
+  </div>
+</section>
+</main>
+<footer>© 2026 TK PORTFOLIO</footer>
+</body>
+</html>

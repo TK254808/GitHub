@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#12111A">
+  <title>改造戦記ブラスター | TK Portfolio</title>
+  <style>
+:root {
+  --bg: #12111A;
+  --panel: #1C1927;
+  --panel-soft: #171521;
+  --text: #F2EEFF;
+  --muted: #A9A2B8;
+  --accent: #A78BFA;
+  --line: #373044;
+  --max-width: 1080px;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Noto Sans JP", "Yu Gothic", Meiryo, sans-serif;
+  line-height: 1.85;
+  letter-spacing: .025em;
+}
+a { color: inherit; }
+.site-header, main, footer { width: min(var(--max-width), calc(100% - 48px)); margin-inline: auto; }
+.site-header {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 25px 0; border-bottom: 1px solid var(--line);
+}
+.brand { color: var(--text); text-decoration: none; font-weight: 800; letter-spacing: .16em; }
+.header-label { color: var(--muted); font-size: .75rem; letter-spacing: .16em; }
+.back-link {
+  display: inline-flex; align-items: center; gap: 10px;
+  color: var(--muted); text-decoration: none; font-size: .88rem;
+  border-bottom: 1px solid var(--line); padding: 8px 0;
+  transition: color .2s, border-color .2s;
+}
+.back-link:hover { color: var(--accent); border-color: var(--accent); }
+.hero { padding: clamp(54px, 9vw, 112px) 0 58px; }
+.eyebrow { color: var(--accent); font-size: .75rem; letter-spacing: .22em; font-weight: 700; }
+h1 {
+  margin: 14px 0 18px; font-size: clamp(2.5rem, 7vw, 5.3rem);
+  line-height: 1.12; letter-spacing: -.045em; font-weight: 800;
+}
+.hero-lead { max-width: 760px; color: var(--muted); font-size: clamp(1rem, 2vw, 1.15rem); }
+.hero-meta {
+  display: flex; flex-wrap: wrap; gap: 10px 28px; margin-top: 34px;
+  padding-top: 20px; border-top: 1px solid var(--line);
+}
+.meta-item { color: var(--muted); font-size: .82rem; }
+.meta-item strong { display: block; color: var(--text); font-size: .95rem; font-weight: 600; }
+main { padding-bottom: 90px; }
+.content-section {
+  display: grid; grid-template-columns: minmax(170px,  .28fr) minmax(0, 1fr);
+  gap: clamp(24px, 5vw, 70px); padding: 44px 0;
+  border-top: 1px solid var(--line);
+}
+.section-heading { position: relative; }
+.section-number { color: var(--accent); font-size: .72rem; letter-spacing: .18em; }
+h2 { margin: 8px 0 0; font-size: clamp(1.25rem, 2.4vw, 1.7rem); line-height: 1.4; }
+.section-content > :first-child { margin-top: 0; }
+.section-content p { margin: 0 0 16px; color: #D2CCDF; }
+.section-content p:last-child { margin-bottom: 0; }
+h3 { margin: 30px 0 10px; color: var(--text); font-size: 1.05rem; }
+h3:first-child { margin-top: 0; }
+ul { margin: 10px 0 22px; padding-left: 1.25em; color: #D2CCDF; }
+li { padding-left: 5px; margin: 7px 0; }
+li::marker { color: var(--accent); }
+.feature-list { list-style: none; padding: 0; }
+.feature-list li { border-bottom: 1px solid var(--line); padding: 12px 0 12px 20px; margin: 0; position: relative; }
+.feature-list li::before { content: "—"; color: var(--accent); position: absolute; left: 0; }
+.feature-list strong { color: var(--text); }
+.media-placeholder {
+  aspect-ratio: 16 / 9; display: grid; place-items: center;
+  border: 1px dashed #514765; background: var(--panel-soft); color: var(--muted);
+  letter-spacing: .12em; font-size: .85rem;
+}
+.game-images { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.game-images img {
+  display: block; width: 100%; height: auto; object-fit: contain;
+  background: var(--panel-soft); border: 1px solid var(--line);
+}
+.game-images img:first-child:nth-last-child(3) { grid-column: span 2; max-width: 78%; justify-self: center; }
+.note { color: var(--muted) !important; font-size: .82rem; }
+.info-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 28px; }
+.info-row { padding: 12px 0; border-bottom: 1px solid var(--line); }
+.info-row span { display: block; color: var(--muted); font-size: .75rem; }
+.info-row strong { font-weight: 600; }
+.feature-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 24px; }
+.feature-card { padding: 18px 0; border-top: 1px solid var(--line); }
+.feature-card h3 { margin: 0 0 6px; color: var(--accent); }
+.feature-card p { margin: 0; font-size: .92rem; }
+.flow { display: flex; flex-direction: column; align-items: stretch; gap: 6px; max-width: 540px; margin: 22px auto; }
+.flow-item { text-align: center; padding: 12px 16px; border: 1px solid var(--line); background: var(--panel); }
+.flow-arrow { text-align: center; color: var(--accent); line-height: 1.3; }
+.action-link {
+  display: inline-flex; align-items: center; gap: 12px; margin-top: 8px;
+  padding: 13px 20px; border: 1px solid var(--accent); color: var(--text);
+  text-decoration: none; transition: background .2s, color .2s;
+}
+.action-link:hover { background: var(--accent); color: var(--bg); }
+footer { border-top: 1px solid var(--line); padding: 24px 0 36px; color: var(--muted); font-size: .75rem; letter-spacing: .1em; }
+@media (max-width: 700px) {
+  .site-header, main, footer { width: min(100% - 32px, var(--max-width)); }
+  .header-label { font-size: .65rem; }
+  .content-section { grid-template-columns: 1fr; gap: 18px; padding: 32px 0; }
+  .section-heading { display: flex; align-items: baseline; gap: 14px; }
+  h2 { margin: 0; }
+  .game-images, .feature-grid, .info-grid { grid-template-columns: 1fr; }
+  .game-images img:first-child:nth-last-child(3) { grid-column: auto; max-width: 100%; }
+  .hero { padding: 54px 0 42px; }
+}
+</style>
+  <link rel="stylesheet" href="../portfolio-theme.css">
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="../index.html">TK<span style="color:var(--accent)">.</span></a>
+  <span class="header-label">GAME DEVELOPER PORTFOLIO</span>
+</header>
+<main>
+  <div class="hero">
+    <div class="eyebrow">UNITY 6.4 / C# · 2D SHOOTING ROGUELIKE</div>
+    <h1>改造戦記ブラスター</h1>
+    <p class="hero-lead">武器とバフを組み合わせながら、全3ステージの攻略を目指す2Dシューティングローグライク。</p>
+    <div class="hero-meta"><div class="meta-item"><span>ジャンル</span><strong>2Dシューティングローグライク</strong></div><div class="meta-item"><span>制作人数</span><strong>3人</strong></div><div class="meta-item"><span>制作期間</span><strong>約4か月</strong></div><div class="meta-item"><span>担当</span><strong>プログラム全般</strong></div></div>
+    <a class="back-link" href="../index.html">← トップページに戻る</a>
+  </div>
+  
+<section class="content-section">
+  <div class="section-heading">
+    <span class="section-number">01 /</span>
+    <h2>ゲーム内容</h2>
+  </div>
+  <div class="section-content">
+    
+<p>1人用の2Dシューティングローグライクゲームです。敵を倒しながら全3ステージを攻略していきます。</p>
+<p>敵を倒すと、確率で武器やバフアイテムがドロップします。武器やバフを獲得・組み合わせながら、ステージごとのボス撃破を目指します。</p>
+<p>ステージごとに難易度や登場する敵が変化し、道中とボス戦を突破することで次のステージへ進めます。</p>
+<p>操作方法：キーボード・マウス・ゲームパッド</p>
+  </div>
+</section>
+<section class="content-section">
+  <div class="section-heading">
+    <span class="section-number">02 /</span>
+    <h2>ゲームプレイ動画</h2>
+  </div>
+  <div class="section-content">
+    <div class="media-placeholder">GAMEPLAY VIDEO / COMING SOON</div>
+  </div>
+</section>
+<section class="content-section">
+  <div class="section-heading">
+    <span class="section-number">03 /</span>
+    <h2>スクリーンショット</h2>
+  </div>
+  <div class="section-content">
+    <div class="game-images"><img src="../images/shooting-images/shooting1.png" alt="通常プレイ画面" loading="lazy"><img src="../images/shooting-images/shooting2.png" alt="ボス戦" loading="lazy"></div><p class="note">※武器・バフの説明画面などは後日追加予定です。</p>
+  </div>
+</section>
+<section class="content-section">
+  <div class="section-heading">
+    <span class="section-number">04 /</span>
+    <h2>ステージ進行</h2>
+  </div>
+  <div class="section-content">
+    
+<p>全3ステージで構成されており、各ステージは道中とボス戦に分かれています。ボスを倒すとステージクリアとなり、次のステージへ進みます。</p>
+<div class="flow"><div class="flow-item">タイトル画面</div><div class="flow-arrow">↓</div><div class="flow-item">ステージ1</div><div class="flow-arrow">↓</div><div class="flow-item">ステージ1クリア・セーブ</div><div class="flow-arrow">↓</div><div class="flow-item">ステージ2</div><div class="flow-arrow">↓</div><div class="flow-item">ステージ2クリア・セーブ</div><div class="flow-arrow">↓</div><div class="flow-item">ステージ3</div><div class="flow-arrow">↓</div><div class="flow-item">ゲームクリア</div></div>
+  </div>
+</section>
+<section class="content-section">
+  <div class="section-heading">
+    <span class="section-number">05 /</span>
+    <h2>主な実装機能</h2>
+  </div>
+  <div class="section-content">
+    
+<ul class="feature-list">
+<li><strong>敵の出現・行動制御</strong><br>画面外から敵を一定間隔で出現させ、敵ごとに異なる移動方法や攻撃方法を実装しています。</li>
+<li><strong>武器の取得・攻撃処理</strong><br>メイン武器とサブ武器をそれぞれ3種類ずつ実装。武器ごとに異なる攻撃方法や性能を設定しています。</li>
+<li><strong>バフの取得・管理</strong><br>敵を倒すと確率でバフがドロップします。最大5つまでのバフを管理し、右クリックで使用するバフを切り替えられます。</li>
+<li><strong>ボス戦</strong><br>各ステージに専用のボスを配置し、ボスごとに異なる動きや攻撃パターン、モーションを実装しています。</li>
+<li><strong>ステージ解放・セーブ</strong><br>ステージクリア時に進行状況や装備を保存します。クリアしたステージは再度選択でき、次のステージが解放されます。</li>
+</ul>
+  </div>
+</section>
+<section class="content-section">
+  <div class="section-heading">
+    <span class="section-number">06 /</span>
+    <h2>武器システム</h2>
+  </div>
+  <div class="section-content">
+    
+<p>メイン武器とサブ武器がそれぞれ3種類あり、武器ごとに攻撃方法や性能、見た目が異なります。</p>
+<div class="feature-grid">
+<div class="feature-card"><h3>単発弾</h3><p>弾を1発ずつ発射する攻撃方法。</p></div>
+<div class="feature-card"><h3>5way弾</h3><p>5方向に弾を発射する攻撃方法。</p></div>
+<div class="feature-card"><h3>チャクラム弾</h3><p>発射した弾がUターンして戻ってくる攻撃方法。</p></div>
+</div>
+  </div>
+</section>
+<section class="content-section">
+  <div class="section-heading">
+    <span class="section-number">07 /</span>
+    <h2>バフシステム</h2>
+  </div>
+  <div class="section-content">
+    
+<p>敵を倒すことでバフを確率で獲得できます。バフはサブスロットに保管され、右クリックで現在選択しているバフを切り替えられます。</p>
+<p>同じ種類のバフを複数取得すると効果が重複するため、取得するバフの組み合わせによってプレイスタイルが変化します。</p>
+<div class="feature-grid">
+<div class="feature-card"><h3>HP+</h3><p>HPを増加させる。</p></div>
+<div class="feature-card"><h3>メイン武器火力UP</h3><p>メイン武器の攻撃力を上げる。</p></div>
+<div class="feature-card"><h3>サブ武器火力UP</h3><p>サブ武器の攻撃力を上げる。</p></div>
+<div class="feature-card"><h3>無敵時間UP</h3><p>無敵時間を延長する。</p></div>
+<div class="feature-card"><h3>移動速度UP</h3><p>プレイヤーの移動速度を上げる。</p></div>
+</div>
+  </div>
+</section>
+<section class="content-section">
+  <div class="section-heading">
+    <span class="section-number">08 /</span>
+    <h2>敵・ボスの制御</h2>
+  </div>
+  <div class="section-content">
+    
+<p>約10種類の敵キャラクターが登場し、敵ごとに異なる移動方法や攻撃方法を設定しています。</p>
+<p>敵の出現間隔や出現数を調整できるようにし、ステージの難易度に合わせて出現する敵を設定しています。</p>
+<p>ボスには専用の行動や攻撃パターン、モーションを用意し、通常の敵とは異なる戦闘になるようにしています。</p>
+  </div>
+</section>
+<section class="content-section">
+  <div class="section-heading">
+    <span class="section-number">09 /</span>
+    <h2>技術的な工夫</h2>
+  </div>
+  <div class="section-content">
+    
+<h3>ScriptableObjectによるデータ管理</h3><p>敵の出現パターンや行動パターンの設定にScriptableObjectを使用しています。敵の出現間隔や出現数などを調整できるようにし、難易度に合わせた敵の出現を管理しています。</p>
+<h3>オブジェクトプールの使用</h3><p>敵や弾などのオブジェクトを繰り返し生成・破棄するのではなく、オブジェクトプールを使用して再利用する仕組みを取り入れています。</p>
+<h3>スクリプトの役割分担</h3><p>プレイヤー、敵、武器、バフなどの処理を役割ごとにスクリプトを分けて管理しています。</p>
+<h3>実装に苦戦した部分：チャクラム弾の往復処理</h3>
+<p>チャクラム弾は、発射後に一定距離まで進むとUターンし、プレイヤーの現在位置に向かって戻ってくる攻撃方法です。</p>
+<p>実装では、弾の移動を「往路」と「復路」の2つの状態に分けて管理しました。最大飛距離に到達すると復路へ切り替わるようにしています。</p>
+<p>特に苦戦したのは、折り返した後の弾の方向制御です。単純に進行方向をプレイヤーへ向けるのではなく、Vector3.RotateTowardsを使用して、移動方向を少しずつ旋回させることで滑らかな戻り方を実現しました。</p>
+<p>また、プレイヤーの現在位置を毎フレーム取得することで、プレイヤーが移動していても追いかける動きになるようにしています。</p>
+  </div>
+</section>
+<section class="content-section">
+  <div class="section-heading">
+    <span class="section-number">10 /</span>
+    <h2>セーブ・ステージ進行管理</h2>
+  </div>
+  <div class="section-content">
+    
+<p>ステージクリア時に、クリアしたステージと現在の装備情報を保存しています。</p>
+<p>セーブにはPlayerPrefsとJSONを使用しています。ステージ1をクリアするとステージ2が解放され、クリア済みのステージは再度プレイできます。</p>
+  </div>
+</section>
+<section class="content-section">
+  <div class="section-heading">
+    <span class="section-number">11 /</span>
+    <h2>制作情報</h2>
+  </div>
+  <div class="section-content">
+    
+<div class="info-grid">
+<div class="info-row"><span>使用技術</span><strong>Unity 6.4 / C#</strong></div><div class="info-row"><span>ジャンル</span><strong>2Dシューティングローグライク</strong></div>
+<div class="info-row"><span>制作人数</span><strong>3人（プログラマー・デザイナー・プランナー）</strong></div><div class="info-row"><span>制作期間</span><strong>約4か月</strong></div><div class="info-row"><span>担当</span><strong>プログラム全般</strong></div>
+</div>
+  </div>
+</section>
+<section class="content-section">
+  <div class="section-heading">
+    <span class="section-number">12 /</span>
+    <h2>ゲームリンク</h2>
+  </div>
+  <div class="section-content">
+    <p>現在準備中です。</p>
+  </div>
+</section>
+</main>
+<footer>© 2026 TK PORTFOLIO</footer>
+</body>
+</html>

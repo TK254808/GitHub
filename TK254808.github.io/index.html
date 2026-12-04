@@ -1,0 +1,1226 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#12111A">
+  <title>TK | Game Programmer Portfolio</title>
+
+  <style>
+    /* =========================================
+       1. 基本設定・カラーパレット
+    ========================================= */
+
+    :root {
+      --bg-color: #12111A;
+      --surface-color: #1C1927;
+      --surface-light: #242031;
+      --text-color: #F2EEFF;
+      --sub-text: #A9A2B8;
+      --accent-color: #A78BFA;
+      --border-color: #373044;
+      --content-width: 1180px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 90px;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg-color);
+      color: var(--text-color);
+      font-family: "Noto Sans JP", "Yu Gothic", Meiryo, sans-serif;
+      line-height: 1.8;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    img {
+      max-width: 100%;
+    }
+
+    .container {
+      width: min(var(--content-width), calc(100% - 48px));
+      margin: 0 auto;
+    }
+
+    .eyebrow {
+      color: var(--accent-color);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 28px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .section-heading h2 {
+      margin: 4px 0 0;
+      font-size: clamp(25px, 3vw, 34px);
+      line-height: 1.3;
+      letter-spacing: 0.04em;
+    }
+
+    .section-heading p {
+      margin: 0;
+      color: var(--sub-text);
+      font-size: 13px;
+    }
+
+    /* =========================================
+       2. ヘッダー・ナビゲーション
+    ========================================= */
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(18, 17, 26, 0.94);
+      border-bottom: 1px solid rgba(55, 48, 68, 0.8);
+      backdrop-filter: blur(12px);
+    }
+
+    .header-inner {
+      min-height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .site-logo {
+      color: var(--text-color);
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-decoration: none;
+    }
+
+    .site-logo span {
+      color: var(--accent-color);
+    }
+
+    .global-nav {
+      display: flex;
+      align-items: center;
+      gap: 30px;
+    }
+
+    .global-nav a {
+      position: relative;
+      padding: 8px 0;
+      color: var(--sub-text);
+      font-size: 13px;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .global-nav a:hover {
+      color: var(--text-color);
+    }
+
+    .global-nav a::after {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      height: 2px;
+      background: var(--accent-color);
+      content: "";
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.2s;
+    }
+
+    .global-nav a:hover::after {
+      transform: scaleX(1);
+    }
+
+    /* =========================================
+       3. メインビジュアル
+    ========================================= */
+
+    .hero {
+      position: relative;
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      align-items: center;
+      gap: 48px;
+      min-height: 540px;
+      padding-top: 76px;
+      padding-bottom: 82px;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      position: absolute;
+      top: 30px;
+      right: -180px;
+      width: 560px;
+      height: 560px;
+      border: 1px solid rgba(167, 139, 250, 0.12);
+      border-radius: 50%;
+      content: "";
+      pointer-events: none;
+    }
+
+    .hero::after {
+      position: absolute;
+      top: 90px;
+      right: -95px;
+      width: 390px;
+      height: 390px;
+      border: 1px solid rgba(167, 139, 250, 0.1);
+      border-radius: 50%;
+      content: "";
+      pointer-events: none;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 20px;
+      color: var(--accent-color);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+    }
+
+    .hero-label::before {
+      width: 28px;
+      height: 1px;
+      background: var(--accent-color);
+      content: "";
+    }
+
+    .hero h1 {
+      margin: 0;
+      font-size: clamp(76px, 11vw, 132px);
+      font-weight: 800;
+      letter-spacing: -0.07em;
+      line-height: 0.95;
+    }
+
+    .hero-title {
+      margin: 18px 0 0;
+      color: var(--accent-color);
+      font-size: clamp(17px, 2vw, 22px);
+      font-weight: 700;
+      letter-spacing: 0.16em;
+    }
+
+    .hero-copy {
+      max-width: 470px;
+      margin: 26px 0 0;
+      color: var(--sub-text);
+      font-size: 14px;
+      line-height: 2.1;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 32px;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 158px;
+      min-height: 48px;
+      padding: 10px 22px;
+      border: 1px solid var(--accent-color);
+      color: var(--text-color);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-decoration: none;
+      transition: background 0.2s, color 0.2s, transform 0.2s;
+    }
+
+    .button.primary {
+      background: var(--accent-color);
+      color: #171322;
+    }
+
+    .button:hover {
+      background: var(--text-color);
+      border-color: var(--text-color);
+      color: #171322;
+      transform: translateY(-2px);
+    }
+
+    .hero-visual {
+      position: relative;
+      z-index: 1;
+      min-width: 0;
+    }
+
+    .hero-image-frame {
+      position: relative;
+      padding: 12px;
+      border: 1px solid var(--border-color);
+      background: rgba(28, 25, 39, 0.7);
+    }
+
+    .hero-image-frame::before {
+      position: absolute;
+      top: -7px;
+      left: -7px;
+      width: 70px;
+      height: 70px;
+      border-top: 2px solid var(--accent-color);
+      border-left: 2px solid var(--accent-color);
+      content: "";
+    }
+
+    .hero-image-frame::after {
+      position: absolute;
+      right: -7px;
+      bottom: -7px;
+      width: 70px;
+      height: 70px;
+      border-right: 2px solid var(--accent-color);
+      border-bottom: 2px solid var(--accent-color);
+      content: "";
+    }
+
+    .hero-image-frame img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      background: var(--surface-color);
+    }
+
+    .hero-image-caption {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 12px 2px 0;
+      color: var(--sub-text);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+    }
+
+    .hero-image-caption span:last-child {
+      color: var(--accent-color);
+    }
+
+    /* =========================================
+       4. 作品一覧
+    ========================================= */
+
+    .works-section {
+      padding-top: 62px;
+      padding-bottom: 24px;
+    }
+
+    .year-block + .year-block {
+      margin-top: 54px;
+    }
+
+    .year-title {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin: 0 0 8px;
+      font-size: 20px;
+      letter-spacing: 0.05em;
+    }
+
+    .year-title span {
+      color: var(--accent-color);
+      font-size: 12px;
+      letter-spacing: 0.12em;
+    }
+
+    .section-description {
+      margin: 0 0 20px;
+      color: var(--sub-text);
+      font-size: 13px;
+    }
+
+    .work-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 22px;
+    }
+
+    .work-list.three-columns {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .work-card {
+      display: block;
+      min-width: 0;
+      overflow: hidden;
+      border: 1px solid var(--border-color);
+      background: var(--surface-color);
+      color: var(--text-color);
+      text-decoration: none;
+      transition: border-color 0.25s, transform 0.25s, background 0.25s;
+    }
+
+    .work-card:hover {
+      border-color: var(--accent-color);
+      background: var(--surface-light);
+      transform: translateY(-5px);
+    }
+
+    .work-image {
+      position: relative;
+      overflow: hidden;
+      background: #171421;
+    }
+
+    .work-image img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      transition: transform 0.35s, filter 0.35s;
+    }
+
+    .work-card:hover .work-image img {
+      filter: brightness(1.08);
+      transform: scale(1.035);
+    }
+
+    .work-card.portrait .work-image img {
+      object-fit: contain;
+    }
+
+    .work-card-content {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 15px 17px;
+    }
+
+    .work-name {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .work-type {
+      display: block;
+      margin-top: 3px;
+      color: var(--sub-text);
+      font-size: 11px;
+      letter-spacing: 0.04em;
+    }
+
+    .work-arrow {
+      flex: 0 0 auto;
+      color: var(--accent-color);
+      font-size: 20px;
+      transition: transform 0.2s;
+    }
+
+    .work-card:hover .work-arrow {
+      transform: translateX(4px);
+    }
+
+    /* =========================================
+       5. プロフィール・使用技術
+    ========================================= */
+
+    .about-section {
+      display: grid;
+      grid-template-columns: 0.8fr 1.2fr;
+      gap: 60px;
+      margin-top: 100px;
+      padding: 42px 0;
+      border-top: 1px solid var(--border-color);
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .about-title h2 {
+      margin: 5px 0 0;
+      font-size: 32px;
+    }
+
+    .about-content p {
+      margin: 0 0 22px;
+      color: var(--sub-text);
+      font-size: 14px;
+    }
+
+    .skill-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .skill-list span {
+      padding: 7px 12px;
+      border: 1px solid var(--border-color);
+      color: var(--text-color);
+      font-size: 12px;
+      letter-spacing: 0.03em;
+    }
+
+    /* =========================================
+       6. 3D作品ギャラリー
+    ========================================= */
+
+    .gallery-section {
+      margin-top: 100px;
+      padding: 36px 20px 10px;
+      overflow: hidden;
+      border-top: 1px solid var(--border-color);
+      border-bottom: 1px solid var(--border-color);
+      background: linear-gradient(180deg, rgba(28, 25, 39, 0.72), rgba(18, 17, 26, 0));
+    }
+
+    .gallery-section .section-heading {
+      max-width: var(--content-width);
+      margin-right: auto;
+      margin-left: auto;
+    }
+
+    .gallery-description {
+      margin: -12px auto 8px;
+      color: var(--sub-text);
+      font-size: 12px;
+      text-align: center;
+    }
+
+    .gallery-stage {
+      position: relative;
+      width: 100%;
+      height: 430px;
+      perspective: 1200px;
+      overflow: hidden;
+      touch-action: pan-y;
+      cursor: grab;
+      user-select: none;
+    }
+
+    .gallery-stage.dragging {
+      cursor: grabbing;
+      touch-action: none;
+    }
+
+    .gallery-ring {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 0;
+      height: 0;
+      transform-style: preserve-3d;
+    }
+
+    .gallery-card {
+      position: absolute;
+      top: -78.75px;
+      left: -140px;
+      display: block;
+      width: 280px;
+      height: 157.5px;
+      overflow: hidden;
+      border: 1px solid var(--border-color);
+      background: var(--surface-color);
+      color: var(--text-color);
+      text-decoration: none;
+      transform-style: preserve-3d;
+      backface-visibility: hidden;
+    }
+
+    .gallery-card img {
+      display: block;
+      width: 100%;
+      height: 122.5px;
+      object-fit: cover;
+      background: #171421;
+      pointer-events: none;
+    }
+
+    .gallery-card.portrait img {
+      object-fit: contain;
+    }
+
+    .gallery-card .gallery-name {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 35px;
+      padding: 4px 8px;
+      background: var(--surface-color);
+      font-size: 14px;
+      font-weight: 700;
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    /* =========================================
+       7. フッター
+    ========================================= */
+
+    footer {
+      margin-top: 70px;
+      padding: 24px 0 30px;
+      border-top: 1px solid var(--border-color);
+      color: var(--sub-text);
+      font-size: 12px;
+      text-align: center;
+      letter-spacing: 0.05em;
+    }
+
+    /* =========================================
+       8. タブレット・スマートフォン対応
+    ========================================= */
+
+    @media (max-width: 850px) {
+      .hero {
+        grid-template-columns: 1fr 1fr;
+        gap: 28px;
+        min-height: 470px;
+      }
+
+      .global-nav {
+        gap: 18px;
+      }
+
+      .about-section {
+        gap: 30px;
+      }
+
+      .work-list.three-columns {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 600px) {
+      html {
+        scroll-padding-top: 72px;
+      }
+
+      .container {
+        width: calc(100% - 36px);
+      }
+
+      .header-inner {
+        min-height: 64px;
+        flex-wrap: wrap;
+        gap: 4px 12px;
+        padding: 10px 0;
+      }
+
+      .site-logo {
+        font-size: 19px;
+      }
+
+      .global-nav {
+        width: 100%;
+        justify-content: space-between;
+        gap: 10px;
+      }
+
+      .global-nav a {
+        font-size: 11px;
+      }
+
+      .hero {
+        grid-template-columns: 1fr;
+        gap: 34px;
+        min-height: auto;
+        padding-top: 62px;
+        padding-bottom: 58px;
+      }
+
+      .hero h1 {
+        font-size: clamp(76px, 22vw, 112px);
+      }
+
+      .hero-copy {
+        font-size: 13px;
+      }
+
+      .hero-visual {
+        width: calc(100% - 8px);
+        margin-left: 8px;
+      }
+
+      .hero-image-caption {
+        font-size: 9px;
+      }
+
+      .section-heading {
+        align-items: start;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .works-section {
+        padding-top: 38px;
+      }
+
+      .year-block + .year-block {
+        margin-top: 42px;
+      }
+
+      .work-list,
+      .work-list.three-columns {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+
+      .work-name {
+        font-size: 15px;
+      }
+
+      .about-section {
+        grid-template-columns: 1fr;
+        gap: 20px;
+        margin-top: 70px;
+        padding: 32px 0;
+      }
+
+      .about-title h2 {
+        font-size: 27px;
+      }
+
+      .gallery-section {
+        margin-top: 70px;
+        padding: 30px 8px 0;
+      }
+
+      .gallery-stage {
+        height: 330px;
+        perspective: 900px;
+      }
+
+      .gallery-card {
+        top: -59.0625px;
+        left: -105px;
+        width: 210px;
+        height: 118.125px;
+      }
+
+      .gallery-card img {
+        height: 92.125px;
+      }
+
+      .gallery-card .gallery-name {
+        height: 26px;
+        font-size: 12px;
+      }
+
+      footer {
+        margin-top: 50px;
+      }
+    }
+  </style>
+  <link rel="stylesheet" href="portfolio-theme.css">
+
+<style id="tk-gallery-rounded-revision">
+.gallery-card {
+  border-radius: 26px !important;
+  overflow: hidden !important;
+  clip-path: inset(0 round 26px) !important;
+}
+.gallery-card img {
+  border-radius: 25px 25px 0 0 !important;
+}
+.gallery-card .gallery-name {
+  border-radius: 0 0 25px 25px !important;
+}
+</style>
+
+</head>
+
+<body>
+
+  <!-- =========================================
+       1. ヘッダー
+  ========================================= -->
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="site-logo">TK<span>.</span></a>
+
+      <nav class="global-nav" aria-label="メインナビゲーション">
+        <a href="#top">HOME</a>
+        <a href="#works">WORKS</a>
+        <a href="#about">ABOUT</a>
+        <a href="#gallery">GALLERY</a>
+      </nav>
+    </div>
+  </header>
+
+
+  <main>
+
+    <!-- =========================================
+         2. メインビジュアル
+    ========================================= -->
+
+    <section class="container hero" id="top">
+      <div class="hero-content">
+        <div class="hero-label">GAME DEVELOPER PORTFOLIO</div>
+
+        <h1>TK</h1>
+
+        <p class="hero-title">GAME PROGRAMMER</p>
+
+        <p class="hero-copy">
+          Unityを中心に、2D・3Dのゲーム制作に取り組んできました。<br>
+          ゲームの仕組みを考え、動きを形にすることを大切にしています。<br>
+          これまでに制作した作品と、開発で工夫したことを紹介します。
+        </p>
+
+        <div class="hero-actions">
+          <a href="#works" class="button primary">作品を見る　→</a>
+          <a href="#about" class="button">プロフィール　→</a>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="hero-image-frame">
+          <img
+            src="images/shooting-images/shooting1.png"
+            alt="改造戦記ブラスターのゲーム画面"
+          >
+          <div class="hero-image-caption">
+            <span>SELECTED WORK / 02</span>
+            <span>UNITY · C#</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- =========================================
+         3. 制作作品
+    ========================================= -->
+
+    <section class="container works-section" id="works">
+      <div class="section-heading">
+        <div>
+          <div class="eyebrow">Selected Projects</div>
+          <h2>制作作品</h2>
+        </div>
+        <p>これまでに制作したゲーム・Web作品</p>
+      </div>
+
+      <!-- 1年生の作品 -->
+      <div class="year-block">
+        <h3 class="year-title">1年生の作品 <span>FIRST YEAR</span></h3>
+        <p class="section-description">ゲーム制作を学び始めた頃に取り組んだ作品</p>
+
+        <div class="work-list">
+          <a href="works/ame.html" class="work-card">
+            <div class="work-image">
+              <img src="images/ame-images/ame1.png" alt="雨避けゲームのプレイ画面">
+            </div>
+            <div class="work-card-content">
+              <div>
+                <p class="work-name">雨避けゲーム</p>
+                <span class="work-type">UNITY / C#</span>
+              </div>
+              <span class="work-arrow">→</span>
+            </div>
+          </a>
+
+          <a href="works/snowshot.html" class="work-card">
+            <div class="work-image">
+              <img src="images/snowshot-images/snowshot1.png" alt="SnowShotのゲーム画面">
+            </div>
+            <div class="work-card-content">
+              <div>
+                <p class="work-name">SnowShot</p>
+                <span class="work-type">UNREAL ENGINE / BLUEPRINT</span>
+              </div>
+              <span class="work-arrow">→</span>
+            </div>
+          </a>
+        </div>
+      </div>
+
+      <!-- 2年生の作品 -->
+      <div class="year-block">
+        <h3 class="year-title">2年生の作品 <span>SECOND YEAR</span></h3>
+        <p class="section-description">これまでの学習経験を活かして制作した作品</p>
+
+        <div class="work-list three-columns">
+          <a href="works/blaster.html" class="work-card">
+            <div class="work-image">
+              <img src="images/shooting-images/shooting1.png" alt="改造戦記ブラスターのゲーム画面">
+            </div>
+            <div class="work-card-content">
+              <div>
+                <p class="work-name">改造戦記ブラスター</p>
+                <span class="work-type">UNITY / C#</span>
+              </div>
+              <span class="work-arrow">→</span>
+            </div>
+          </a>
+
+          <a href="works/rakugaki.html" class="work-card">
+            <div class="work-image">
+              <img src="images/rakugaki-images/rakugaki1.png" alt="めっちゃラクガキのゲーム画面">
+            </div>
+            <div class="work-card-content">
+              <div>
+                <p class="work-name">めっちゃラクガキ</p>
+                <span class="work-type">UNITY / C#</span>
+              </div>
+              <span class="work-arrow">→</span>
+            </div>
+          </a>
+
+          <a href="works/nihonshi.html" class="work-card portrait">
+            <div class="work-image">
+              <img src="images/nihonshi-quiz-images/nihonshi-quiz1.png" alt="日本史クイズのゲーム画面">
+            </div>
+            <div class="work-card-content">
+              <div>
+                <p class="work-name">日本史クイズ</p>
+                <span class="work-type">REACT / TYPESCRIPT</span>
+              </div>
+              <span class="work-arrow">→</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- =========================================
+         4. プロフィール・使用技術
+    ========================================= -->
+
+    <section class="container about-section" id="about">
+      <div class="about-title">
+        <div class="eyebrow">About & Skills</div>
+        <h2>プロフィール</h2>
+      </div>
+
+      <div class="about-content">
+        <p>
+          ゲームプログラマーを目指して、ゲーム制作を中心に学習しています。
+          Unityでのゲーム開発に加え、Unreal EngineやWeb技術を使った制作にも取り組んできました。
+          作品ページでは、ゲームの内容だけでなく、実装した機能や制作中に工夫した点も紹介しています。
+        </p>
+
+        <div class="skill-list" aria-label="使用技術">
+          <span>Unity</span>
+          <span>C#</span>
+          <span>Unreal Engine</span>
+          <span>Blueprint</span>
+          <span>React</span>
+          <span>TypeScript</span>
+          <span>HTML / CSS</span>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- =========================================
+         5. 3D作品ギャラリー
+    ========================================= -->
+
+    <section class="gallery-section" id="gallery">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <div class="eyebrow">Works Archive</div>
+            <h2>作品ギャラリー</h2>
+          </div>
+          <p>5つの作品を立体的に表示</p>
+        </div>
+      </div>
+
+      <div class="gallery-description">ドラッグして作品を回転できます。正面の作品をクリックすると詳細ページへ移動します。</div>
+
+      <div class="gallery-stage" id="galleryStage">
+        <div class="gallery-ring" id="galleryRing">
+          <!-- JavaScriptで5枚のカードを作成 -->
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+
+  <!-- =========================================
+       6. 3Dギャラリーの動作
+  ========================================= -->
+
+  <script>
+    // -----------------------------------------
+    // 作品データ
+    // -----------------------------------------
+
+    const works = [
+      {
+        name: "雨避けゲーム",
+        image: "images/ame-images/ame1.png",
+        link: "works/ame.html"
+      },
+      {
+        name: "SnowShot",
+        image: "images/snowshot-images/snowshot1.png",
+        link: "works/snowshot.html"
+      },
+      {
+        name: "改造戦記ブラスター",
+        image: "images/shooting-images/shooting1.png",
+        link: "works/blaster.html"
+      },
+      {
+        name: "めっちゃラクガキ",
+        image: "images/rakugaki-images/rakugaki1.png",
+        link: "works/rakugaki.html"
+      },
+      {
+        name: "日本史クイズ",
+        image: "images/nihonshi-quiz-images/nihonshi-quiz1.png",
+        link: "works/nihonshi.html",
+        portrait: true
+      }
+    ];
+
+    const ring = document.getElementById("galleryRing");
+    const stage = document.getElementById("galleryStage");
+
+    const cardCount = works.length;
+    const angleStep = 360 / cardCount;
+
+    // -----------------------------------------
+    // 回転に関する変数
+    // -----------------------------------------
+
+    let rotation = 0;
+    const autoSpeed = 0.05;
+    let velocity = autoSpeed;
+    let isDragging = false;
+    let lastX = 0;
+    let dragStartX = 0;
+    let dragMoved = false;
+    let pressedCard = null;
+    let targetRotation = null;
+    let radius = 390;
+    const cards = [];
+
+    // -----------------------------------------
+    // カードを作成
+    // -----------------------------------------
+
+    works.forEach((work) => {
+      const card = document.createElement("a");
+      card.className = "gallery-card";
+
+      if (work.portrait) {
+        card.classList.add("portrait");
+      }
+
+      card.href = work.link;
+      card.innerHTML = `
+        <img src="${work.image}" alt="${work.name}">
+        <div class="gallery-name">${work.name}</div>
+      `;
+
+      ring.appendChild(card);
+      cards.push(card);
+    });
+
+    // -----------------------------------------
+    // 角度を -180〜180 に変換
+    // -----------------------------------------
+
+    function normalizeAngle(angle) {
+      return ((angle % 360) + 540) % 360 - 180;
+    }
+
+    // -----------------------------------------
+    // カードを円形に配置
+    // -----------------------------------------
+
+    function updateCards() {
+      cards.forEach((card, index) => {
+        const cardAngle = index * angleStep;
+        const currentAngle = normalizeAngle(cardAngle + rotation);
+        const radians = currentAngle * Math.PI / 180;
+        const frontAmount = Math.max(0, Math.cos(radians));
+        const scale = 0.78 + frontAmount * 0.22;
+        const brightness = 0.55 + frontAmount * 0.45;
+
+        card.style.opacity = 0.65 + frontAmount * 0.35;
+        card.style.filter = `brightness(${brightness})`;
+        card.style.transform = `
+          rotateY(${cardAngle}deg)
+          translateZ(${radius}px)
+          scale(${scale})
+        `;
+        card.style.zIndex = Math.round(frontAmount * 100);
+      });
+
+      ring.style.transform = `rotateY(${rotation}deg)`;
+    }
+
+    // -----------------------------------------
+    // 円の大きさを調整
+    // -----------------------------------------
+
+    function updateRadius() {
+      const isMobile = window.innerWidth <= 700;
+      radius = isMobile ? 260 : 390;
+      updateCards();
+    }
+
+    // -----------------------------------------
+    // 自動回転・慣性処理
+    // -----------------------------------------
+
+    function animate() {
+      if (targetRotation !== null) {
+        const difference = targetRotation - rotation;
+        rotation += difference * 0.08;
+
+        if (Math.abs(difference) < 0.15) {
+          rotation = targetRotation;
+          targetRotation = null;
+          velocity = autoSpeed;
+        }
+      } else if (!isDragging) {
+        velocity += (autoSpeed - velocity) * 0.025;
+        rotation += velocity;
+      }
+
+      updateCards();
+      requestAnimationFrame(animate);
+    }
+
+    // -----------------------------------------
+    // カードクリック処理
+    // ポインター操作は pointerup 側で判定する。
+    // キーボード操作によるリンク移動は通常の a 要素に任せる。
+    // -----------------------------------------
+
+    cards.forEach((card) => {
+      card.addEventListener("click", (event) => {
+        if (event.detail !== 0) {
+          event.preventDefault();
+        }
+      });
+    });
+
+    // -----------------------------------------
+    // マウス・タッチ操作
+    // -----------------------------------------
+
+    stage.addEventListener("pointerdown", (event) => {
+      if (event.pointerType === "mouse" && event.button !== 0) {
+        return;
+      }
+
+      isDragging = true;
+      dragMoved = false;
+      lastX = event.clientX;
+      dragStartX = event.clientX;
+      pressedCard = event.target.closest(".gallery-card");
+      targetRotation = null;
+      stage.setPointerCapture(event.pointerId);
+      stage.classList.add("dragging");
+    });
+
+    stage.addEventListener("pointermove", (event) => {
+      if (!isDragging) {
+        return;
+      }
+
+      const difference = event.clientX - lastX;
+      lastX = event.clientX;
+      rotation += difference * 0.35;
+
+      velocity = Math.max(
+        -2.5,
+        Math.min(2.5, difference * 0.35)
+      );
+
+      if (Math.abs(event.clientX - dragStartX) > 6) {
+        dragMoved = true;
+      }
+
+      updateCards();
+    });
+
+    // -----------------------------------------
+    // ドラッグ終了
+    // -----------------------------------------
+
+    function endDrag(event, allowClick = true) {
+      if (!isDragging) {
+        return;
+      }
+
+      const wasDragged = dragMoved;
+      const clickedCard = pressedCard;
+
+      isDragging = false;
+      dragMoved = false;
+      pressedCard = null;
+      stage.classList.remove("dragging");
+
+      // ドラッグではなく作品上で押して離した場合だけクリックとして扱う。
+      if (allowClick && !wasDragged && clickedCard) {
+        const index = cards.indexOf(clickedCard);
+        const cardAngle = normalizeAngle(index * angleStep + rotation);
+
+        if (Math.abs(cardAngle) < 18) {
+          window.location.href = clickedCard.href;
+        } else {
+          targetRotation = rotation - cardAngle;
+          velocity = 0;
+        }
+      }
+    }
+
+    stage.addEventListener("pointerup", (event) => endDrag(event, true));
+    stage.addEventListener("pointercancel", (event) => endDrag(event, false));
+
+    // -----------------------------------------
+    // 画面サイズ変更・初期化
+    // -----------------------------------------
+
+    window.addEventListener("resize", updateRadius);
+    updateRadius();
+    animate();
+  </script>
+
+
+  <footer>
+    <div class="container">© 2026 TK Portfolio</div>
+  </footer>
+
+</body>
+</html>

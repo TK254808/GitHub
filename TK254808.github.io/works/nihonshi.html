@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#12111A">
+  <title>日本史クイズ | TK Portfolio</title>
+  <style>
+:root {
+  --bg: #12111A;
+  --panel: #1C1927;
+  --panel-soft: #171521;
+  --text: #F2EEFF;
+  --muted: #A9A2B8;
+  --accent: #A78BFA;
+  --line: #373044;
+  --max-width: 1080px;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Noto Sans JP", "Yu Gothic", Meiryo, sans-serif;
+  line-height: 1.85;
+  letter-spacing: .025em;
+}
+a { color: inherit; }
+.site-header, main, footer { width: min(var(--max-width), calc(100% - 48px)); margin-inline: auto; }
+.site-header {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 25px 0; border-bottom: 1px solid var(--line);
+}
+.brand { color: var(--text); text-decoration: none; font-weight: 800; letter-spacing: .16em; }
+.header-label { color: var(--muted); font-size: .75rem; letter-spacing: .16em; }
+.back-link {
+  display: inline-flex; align-items: center; gap: 10px;
+  color: var(--muted); text-decoration: none; font-size: .88rem;
+  border-bottom: 1px solid var(--line); padding: 8px 0;
+  transition: color .2s, border-color .2s;
+}
+.back-link:hover { color: var(--accent); border-color: var(--accent); }
+.hero { padding: clamp(54px, 9vw, 112px) 0 58px; }
+.eyebrow { color: var(--accent); font-size: .75rem; letter-spacing: .22em; font-weight: 700; }
+h1 {
+  margin: 14px 0 18px; font-size: clamp(2.5rem, 7vw, 5.3rem);
+  line-height: 1.12; letter-spacing: -.045em; font-weight: 800;
+}
+.hero-lead { max-width: 760px; color: var(--muted); font-size: clamp(1rem, 2vw, 1.15rem); }
+.hero-meta {
+  display: flex; flex-wrap: wrap; gap: 10px 28px; margin-top: 34px;
+  padding-top: 20px; border-top: 1px solid var(--line);
+}
+.meta-item { color: var(--muted); font-size: .82rem; }
+.meta-item strong { display: block; color: var(--text); font-size: .95rem; font-weight: 600; }
+main { padding-bottom: 90px; }
+.content-section {
+  display: grid; grid-template-columns: minmax(170px,  .28fr) minmax(0, 1fr);
+  gap: clamp(24px, 5vw, 70px); padding: 44px 0;
+  border-top: 1px solid var(--line);
+}
+.section-heading { position: relative; }
+.section-number { color: var(--accent); font-size: .72rem; letter-spacing: .18em; }
+h2 { margin: 8px 0 0; font-size: clamp(1.25rem, 2.4vw, 1.7rem); line-height: 1.4; }
+.section-content > :first-child { margin-top: 0; }
+.section-content p { margin: 0 0 16px; color: #D2CCDF; }
+.section-content p:last-child { margin-bottom: 0; }
+h3 { margin: 30px 0 10px; color: var(--text); font-size: 1.05rem; }
+h3:first-child { margin-top: 0; }
+ul { margin: 10px 0 22px; padding-left: 1.25em; color: #D2CCDF; }
+li { padding-left: 5px; margin: 7px 0; }
+li::marker { color: var(--accent); }
+.feature-list { list-style: none; padding: 0; }
+.feature-list li { border-bottom: 1px solid var(--line); padding: 12px 0 12px 20px; margin: 0; position: relative; }
+.feature-list li::before { content: "—"; color: var(--accent); position: absolute; left: 0; }
+.feature-list strong { color: var(--text); }
+.media-placeholder {
+  aspect-ratio: 16 / 9; display: grid; place-items: center;
+  border: 1px dashed #514765; background: var(--panel-soft); color: var(--muted);
+  letter-spacing: .12em; font-size: .85rem;
+}
+.game-images { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.game-images img {
+  display: block; width: 100%; height: auto; object-fit: contain;
+  background: var(--panel-soft); border: 1px solid var(--line);
+}
+.game-images img:first-child:nth-last-child(3) { grid-column: span 2; max-width: 78%; justify-self: center; }
+.note { color: var(--muted) !important; font-size: .82rem; }
+.info-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 28px; }
+.info-row { padding: 12px 0; border-bottom: 1px solid var(--line); }
+.info-row span { display: block; color: var(--muted); font-size: .75rem; }
+.info-row strong { font-weight: 600; }
+.feature-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 24px; }
+.feature-card { padding: 18px 0; border-top: 1px solid var(--line); }
+.feature-card h3 { margin: 0 0 6px; color: var(--accent); }
+.feature-card p { margin: 0; font-size: .92rem; }
+.flow { display: flex; flex-direction: column; align-items: stretch; gap: 6px; max-width: 540px; margin: 22px auto; }
+.flow-item { text-align: center; padding: 12px 16px; border: 1px solid var(--line); background: var(--panel); }
+.flow-arrow { text-align: center; color: var(--accent); line-height: 1.3; }
+.action-link {
+  display: inline-flex; align-items: center; gap: 12px; margin-top: 8px;
+  padding: 13px 20px; border: 1px solid var(--accent); color: var(--text);
+  text-decoration: none; transition: background .2s, color .2s;
+}
+.action-link:hover { background: var(--accent); color: var(--bg); }
+footer { border-top: 1px solid var(--line); padding: 24px 0 36px; color: var(--muted); font-size: .75rem; letter-spacing: .1em; }
+@media (max-width: 700px) {
+  .site-header, main, footer { width: min(100% - 32px, var(--max-width)); }
+  .header-label { font-size: .65rem; }
+  .content-section { grid-template-columns: 1fr; gap: 18px; padding: 32px 0; }
+  .section-heading { display: flex; align-items: baseline; gap: 14px; }
+  h2 { margin: 0; }
+  .game-images, .feature-grid, .info-grid { grid-template-columns: 1fr; }
+  .game-images img:first-child:nth-last-child(3) { grid-column: auto; max-width: 100%; }
+  .hero { padding: 54px 0 42px; }
+}
+</style>
+  <link rel="stylesheet" href="../portfolio-theme.css">
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="../index.html">TK<span style="color:var(--accent)">.</span></a>
+  <span class="header-label">GAME DEVELOPER PORTFOLIO</span>
+</header>
+<main>
+  <div class="hero">
+    <div class="eyebrow">REACT / VITE / TYPESCRIPT · WEB QUIZ</div>
+    <h1>日本史クイズ</h1>
+    <p class="hero-lead">日本史の問題に4択で挑戦できる、ブラウザ向けクイズゲーム。</p>
+    <div class="hero-meta"><div class="meta-item"><span>ジャンル</span><strong>4択クイズ</strong></div><div class="meta-item"><span>制作人数</span><strong>3人</strong></div><div class="meta-item"><span>担当</span><strong>プログラム全般</strong></div><div class="meta-item"><span>制作状況</span><strong>制作中</strong></div></div>
+    <a class="back-link" href="../index.html">← トップページに戻る</a>
+  </div>
+  
+<section class="content-section">
+  <div class="section-heading">
+    <span class="section-number">01 /</span>
+    <h2>ゲーム内容</h2>
+  </div>
+  <div class="section-content">
+    
+<p>ブラウザで遊べる4択形式の日本史クイズゲームです。</p>
+<p>ランダムモードや年代選択モードを搭載しており、自分に合った学び方で日本史を楽しめます。</p>
+<p>問題に回答すると、その場で正誤判定と解説が表示されるため、クイズを楽しみながら日本史の知識を身につけられます。</p>
+  </div>
+</section>
+<section class="content-section">
+  <div class="section-heading">
+    <span class="section-number">02 /</span>
+    <h2>ゲームプレイ動画</h2>
+  </div>
+  <div class="section-content">
+    <div class="media-placeholder">GAMEPLAY VIDEO / COMING SOON</div>
+  </div>
+</section>
+<section class="content-section">
+  <div class="section-heading">
+    <span class="section-number">03 /</span>
+    <h2>スクリーンショット</h2>
+  </div>
+  <div class="section-content">
+    <div class="game-images"><img src="../images/nihonshi-quiz-images/nihonshi-quiz1.png" alt="ホーム画面" loading="lazy"><img src="../images/nihonshi-quiz-images/nihonshi-quiz2.png" alt="クイズ画面" loading="lazy"><img src="../images/nihonshi-quiz-images/nihonshi-quiz3.png" alt="正解・解説画面" loading="lazy"></div>
+  </div>
+</section>
+<section class="content-section">
+  <div class="section-heading">
+    <span class="section-number">04 /</span>
+    <h2>主な実装機能</h2>
+  </div>
+  <div class="section-content">
+    
+<ul class="feature-list">
+<li><strong>ランダムモード</strong><br>問題をランダムに並べ替え、指定した問題数を出題します。</li>
+<li><strong>時代選択モード</strong><br>選択した時代の問題だけを抽出して出題します。</li>
+<li><strong>出題数の設定</strong><br>数値入力や＋／−ボタンで問題数を調整できます。最小1問、最大は出題対象となる問題数です。</li>
+<li><strong>4択の自動生成</strong><br>正解1つと不正解3つを組み合わせて選択肢を生成します。</li>
+<li><strong>リアルタイムの正誤判定</strong><br>選択肢を押した瞬間に正解・不正解を判定します。</li>
+<li><strong>解説表示</strong><br>回答後に問題の解説や各選択肢の答えを確認できます。</li>
+<li><strong>結果画面</strong><br>クイズ終了後に正解数を表示し、リトライやホームへの移動ができます。</li>
+</ul>
+  </div>
+</section>
+<section class="content-section">
+  <div class="section-heading">
+    <span class="section-number">05 /</span>
+    <h2>技術的な工夫</h2>
+  </div>
+  <div class="section-content">
+    
+<h3>問題の種類に応じた選択肢の自動生成</h3>
+<p>問題ごとに設定された種類をもとに、不正解の選択肢を自動で抽出する仕組みを実装しました。</p>
+<p>まず同じ種類の答えを優先して選び、3つに満たない場合はほかの種類からランダムに補います。また、答えが重複しないように整理したうえで、正解を含む4つの選択肢をシャッフルしています。</p>
+<div class="flow"><div class="flow-item">出題する問題を取得</div><div class="flow-arrow">↓</div><div class="flow-item">同じ種類の答えを優先して抽出</div><div class="flow-arrow">↓</div><div class="flow-item">不足分をほかの種類から補完</div><div class="flow-arrow">↓</div><div class="flow-item">答えの重複を除去</div><div class="flow-arrow">↓</div><div class="flow-item">正解1つと不正解3つをシャッフル</div><div class="flow-arrow">↓</div><div class="flow-item">4択の選択肢が完成</div></div>
+<p class="note">※選択肢はクイズを作成するたびにランダムに生成されます。</p>
+  </div>
+</section>
+<section class="content-section">
+  <div class="section-heading">
+    <span class="section-number">06 /</span>
+    <h2>問題データの管理</h2>
+  </div>
+  <div class="section-content">
+    
+<p>問題データは、画面表示などの処理とは分けて管理しています。1つの問題には、次の5つの情報を設定しています。</p>
+<ul><li>問題文</li><li>答え</li><li>時代</li><li>問題の種類（条約・戦争など）</li><li>解説</li></ul>
+<p>このように問題データを整理することで、出題や選択肢の生成、解説表示に利用しやすい構成にしています。</p>
+  </div>
+</section>
+<section class="content-section">
+  <div class="section-heading">
+    <span class="section-number">07 /</span>
+    <h2>制作情報</h2>
+  </div>
+  <div class="section-content">
+    
+<div class="info-grid">
+<div class="info-row"><span>使用技術</span><strong>React / Vite / TypeScript</strong></div>
+<div class="info-row"><span>制作人数</span><strong>3人（プログラマー1人、プランナー2人）</strong></div>
+<div class="info-row"><span>担当</span><strong>プログラム全般</strong></div>
+<div class="info-row"><span>制作状況</span><strong>2026年11月時点で制作中</strong></div>
+</div>
+  </div>
+</section>
+<section class="content-section">
+  <div class="section-heading">
+    <span class="section-number">08 /</span>
+    <h2>今後の改善予定</h2>
+  </div>
+  <div class="section-content">
+    
+<ul class="feature-list">
+<li><strong>復習モードの追加</strong><br>過去に間違えた問題を、あとから復習できる機能を追加する予定です。</li>
+<li><strong>リトライ機能の拡張</strong><br>現在のランダムなリトライに加え、同じ問題・選択肢で再挑戦できる機能を検討しています。</li>
+<li><strong>結果画面の拡張</strong><br>正解数以外の情報も確認できるようにする予定です。</li>
+<li><strong>問題データの管理方法の改善</strong><br>Excelで問題データを整理し、CSV形式で取り込める仕組みを検討しています。</li>
+</ul>
+  </div>
+</section>
+<section class="content-section">
+  <div class="section-heading">
+    <span class="section-number">09 /</span>
+    <h2>ゲームリンク</h2>
+  </div>
+  <div class="section-content">
+    <a class="action-link" href="https://nihonshi-quiz-haiteku.vercel.app/" target="_blank" rel="noopener noreferrer">日本史クイズを開く ↗</a>
+  </div>
+</section>
+</main>
+<footer>© 2026 TK PORTFOLIO</footer>
+</body>
+</html>
